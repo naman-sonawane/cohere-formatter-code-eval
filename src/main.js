@@ -27,6 +27,7 @@ root.appendChild(
       <div class="flex items-center gap-3">
         <h1 class="text-sm font-light tracking-tight text-slate-900">Check Best Practices for Cohere CODE Eval</h1>
       </div>
+      
       <div class="flex items-center gap-4">
         <div class="flex items-center bg-slate-100 rounded-lg px-2 py-1">
           <select id="lang" class="bg-transparent text-xs font-semibold text-slate-600 focus:outline-none cursor-pointer px-1">
