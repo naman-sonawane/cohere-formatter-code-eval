@@ -1,0 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply min-h-screen bg-[#fafafa] font-sans text-slate-900 antialiased;
+  }
+}
+
+/* Custom Scrollbar for a premium look */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #e2e8f0;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #cbd5e1;
+}
+
+.editor-wrapper {
+  position: relative;
+  display: flex;
+  height: 100%;
+  background: #0f172a;
+}
+
+.line-numbers {
+  flex-shrink: 0;
+  padding: 1.5rem 0.5rem;
+  text-align: right;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #475569;
+  background-color: #0f172a;
+  border-right: 1px solid #1e293b;
+  min-width: 3.5rem;
+  user-select: none;
+  overflow-y: hidden;
+}
+
+#input {
+  line-height: 1.7;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  padding: 1.5rem;
+}
+
+/* Glassmorphism for issue cards */
+.issue-card {
+  @apply transition-all duration-200 border border-slate-200 bg-white shadow-[0_2px_4px_rgba(0,0,0,0.02)];
+}
+
+.issue-card:hover {
+  @apply shadow-[0_4px_12px_rgba(0,0,0,0.05)] -translate-y-[1px] border-indigo-200;
+}
+
+html, body {
+  font-family: 'Inter', sans-serif;
+}
