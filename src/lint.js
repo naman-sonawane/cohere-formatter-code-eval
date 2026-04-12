@@ -347,11 +347,36 @@ json.dumps(issues)
 
   const lines = code.split("\n");
   lines.forEach((line, i) => {
+    const n = i + 1;
+    // PEP 8: Limit all lines to a maximum of 79 characters.
+    if (line.length > 79) {
+      issues.push({
+        severity: "info",
+        line: n,
+        message: `Line too long (${line.length} > 79 characters) — PEP 8 recommends 79 max.`,
+        docLink: "https://peps.python.org/pep-0008/#maximum-line-length"
+      });
+    }
+
+    // PEP 8: Use 4 spaces per indentation level.
+    const indentMatch = line.match(/^(\s+)/);
+    if (indentMatch) {
+      const indent = indentMatch[1];
+      if (indent.length % 4 !== 0 || indent.includes('\t')) {
+        issues.push({
+          severity: "warning",
+          line: n,
+          message: "Indentation should be exactly 4 spaces (no tabs) — PEP 8.",
+          docLink: "https://peps.python.org/pep-0008/#indentation"
+        });
+      }
+    }
+
     if (/^\s*except\s*:/.test(line)) {
-      issues.push({ severity: "warning", line: i + 1, message: "Bare except — prefer `except Exception:` or specific types." });
+      issues.push({ severity: "warning", line: n, message: "Bare except — prefer `except Exception:` or specific types." });
     }
     if (/\bimport\s+\*\s*$/.test(line.trim())) {
-      issues.push({ severity: "warning", line: i + 1, message: "import * can pollute namespace — import names explicitly." });
+      issues.push({ severity: "warning", line: n, message: "import * can pollute namespace — import names explicitly." });
     }
   });
 
